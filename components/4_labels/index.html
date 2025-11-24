@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Labels: Always use a persistent label</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Labels: Always use a persistent label</h1>
+        <p class="lead">
+          Persistent labels stay visible even when fields are filled — do not
+          rely on placeholders as the only label.
+        </p>
+      </header>
+
+      <form class="demo-form" novalidate>
+        <div class="form-field">
+          <label for="name"
+            >Full name <span class="req" aria-hidden="true">*</span></label
+          >
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="e.g. Alex Johnson"
+            required
+            aria-required="true"
+            aria-describedby="name-help" />
+          <small id="name-help" class="help"
+            >Use your full name. Labels are always visible.</small
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="email"
+            >Email address <span class="req" aria-hidden="true">*</span></label
+          >
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            required
+            aria-required="true"
+            aria-describedby="email-help" />
+          <small id="email-help" class="help"
+            >We'll only use this to contact you.</small
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="country">Country</label>
+          <select id="country" name="country" aria-describedby="country-help">
+            <option value="">Select your country</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>United Kingdom</option>
+          </select>
+          <small id="country-help" class="help"
+            >Persistent label helps people re-find the field when scanning the
+            form.</small
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Preferences</label>
+          <div class="choices" role="group" aria-label="Preferences">
+            <label class="choice"
+              ><input type="checkbox" name="subscribe" /> Subscribe to
+              newsletter</label
+            >
+            <label class="choice"
+              ><input type="checkbox" name="updates" /> Product updates</label
+            >
+          </div>
+        </div>
+
+        <div class="form-field error">
+          <label for="password"
+            >Password <span class="req" aria-hidden="true">*</span></label
+          >
+          <input
+            id="password"
+            name="password"
+            type="password"
+            aria-describedby="password-help password-error"
+            required />
+          <small id="password-help" class="help">At least 8 characters.</small>
+          <div id="password-error" class="error-message" role="alert">
+            Password must be at least 8 characters.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

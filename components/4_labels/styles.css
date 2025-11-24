@@ -1,0 +1,158 @@
+/* ...existing code... */
+
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #0366d6;
+  --danger: #d9534f;
+  --radius: 8px;
+  --field-bg: #fff;
+  --field-border: #d1d5db;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 32px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+
+.page-header h1 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+}
+
+.lead {
+  margin: 0 0 18px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form layout */
+.demo-form .form-field {
+  margin-bottom: 16px;
+}
+
+/* Persistent label styling */
+.demo-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* required indicator */
+.req {
+  color: var(--danger);
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+/* Input, select, textarea */
+.demo-form input[type="text"],
+.demo-form input[type="email"],
+.demo-form input[type="password"],
+.demo-form select,
+.demo-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  background: var(--field-bg);
+  color: var(--text);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+  outline: none;
+}
+
+/* Focus state */
+.demo-form input:focus,
+.demo-form select:focus,
+.demo-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.08);
+}
+
+/* Help text */
+.help {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Inline choices */
+.choices {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Error state */
+.form-field.error input,
+.form-field.error select,
+.form-field.error textarea {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.08);
+}
+.error-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* Actions */
+.form-actions {
+  margin-top: 18px;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:focus {
+  outline: 2px solid rgba(3, 102, 214, 0.12);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .page {
+    padding: 18px;
+  }
+  .choices {
+    flex-direction: column;
+  }
+}
+
+/* ...existing code... */
