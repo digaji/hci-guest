@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Empty States — Guidance when no data exists</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Empty States — Feedback & Status</h1>
+        <p class="muted">
+          Examples that guide people when no data exists and suggest next steps.
+        </p>
+      </header>
+
+      <section class="examples">
+        <!-- Empty list / initial state -->
+        <article
+          class="empty-card"
+          aria-labelledby="empty-title-1"
+          role="status"
+          aria-live="polite">
+          <div class="empty-art">
+            <!-- simple illustrative SVG -->
+            <svg
+              width="96"
+              height="80"
+              viewBox="0 0 96 80"
+              aria-hidden="true"
+              focusable="false">
+              <rect x="8" y="18" width="80" height="50" rx="6" fill="#f3f6ff" />
+              <rect x="20" y="30" width="56" height="6" rx="3" fill="#dbe8ff" />
+              <rect x="20" y="42" width="40" height="6" rx="3" fill="#dbe8ff" />
+              <rect x="20" y="54" width="32" height="6" rx="3" fill="#dbe8ff" />
+            </svg>
+          </div>
+          <div class="empty-content">
+            <h2 id="empty-title-1">No items yet</h2>
+            <p class="muted">
+              Start by creating your first item. You can always edit or remove
+              it later.
+            </p>
+            <div class="actions">
+              <button class="btn btn-primary">Create item</button>
+              <button class="btn">Import items</button>
+            </div>
+            <p class="hint">
+              Tip: Use templates to add multiple items quickly.
+              <a href="#" class="link">Learn about templates</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Search: no results -->
+        <article
+          class="empty-card"
+          aria-labelledby="empty-title-2"
+          role="status"
+          aria-live="polite">
+          <div class="empty-art">
+            <!-- magnifier + dashed box -->
+            <svg
+              width="96"
+              height="80"
+              viewBox="0 0 96 80"
+              aria-hidden="true"
+              focusable="false">
+              <rect
+                x="8"
+                y="12"
+                width="64"
+                height="48"
+                rx="6"
+                fill="#fff7f0"
+                stroke="#ffe6d0" />
+              <path
+                d="M66 56 L78 68"
+                stroke="#f5a67a"
+                stroke-width="4"
+                stroke-linecap="round" />
+              <circle cx="46" cy="36" r="10" fill="#fff" stroke="#ffb88a" />
+            </svg>
+          </div>
+          <div class="empty-content">
+            <h2 id="empty-title-2">No results for "blue widgets"</h2>
+            <p class="muted">
+              Try different keywords, remove filters, or clear your search.
+            </p>
+            <form class="search-suggest" onsubmit="event.preventDefault();">
+              <label for="alt-search" class="sr-only">New search</label>
+              <input
+                id="alt-search"
+                class="input"
+                type="search"
+                placeholder="Search items" />
+              <button class="btn btn-primary">Search</button>
+            </form>
+            <p class="hint">
+              Still not finding it? <a href="#" class="link">Search tips</a>
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
