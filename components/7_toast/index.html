@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Toasts / Snackbars — Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Minimal page demo layout (kept inline for demo convenience) */
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        margin: 32px;
+        color: #0b1220;
+        background: #f7f9fb;
+      }
+      .demo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: #fff;
+        cursor: pointer;
+      }
+      .btn--success {
+        background: #e9f7ef;
+        border-color: #28a74522;
+        color: #0c6b3a;
+      }
+      .btn--error {
+        background: #fff0f0;
+        border-color: #dc354522;
+        color: #7a1f1f;
+      }
+      .note {
+        margin-top: 18px;
+        color: #6b7280;
+        font-size: 13px;
+        max-width: 640px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Toasts / Snackbars — Demo</h1>
+
+    <div class="demo">
+      <button class="btn btn--success" id="show-success">
+        Show success toast
+      </button>
+      <button class="btn btn--error" id="show-error">Show error toast</button>
+      <button class="btn" id="show-action">Show action toast</button>
+    </div>
+
+    <p class="note">
+      Toasts are temporary feedback messages that appear at the bottom of the
+      screen. They auto-dismiss after a few seconds and can be dismissed
+      manually. Pause the timer by hovering a toast.
+    </p>
+
+    <!-- Toast container -->
+    <div
+      class="toast-container"
+      id="toast-container"
+      aria-live="polite"
+      aria-atomic="true"></div>
+
+    <script>
+      // Minimal toast manager
+      (function () {
+        const container = document.getElementById("toast-container");
+
+        function createToast({
+          title = "",
+          message = "",
+          type = "success",
+          duration = 4000,
+        } = {}) {
+          const toast = document.createElement("div");
+          toast.className =
+            "toast toast--" + (type === "error" ? "error" : "success");
+          toast.setAttribute("role", "status");
+          toast.setAttribute("aria-live", "polite");
+
+          toast.innerHTML = `
+          <div class="toast__icon" aria-hidden="true">${
+            type === "error" ? "!" : "✓"
+          }</div>
+          <div class="toast__content">
+            <div class="toast__title">${escapeHtml(title)}</div>
+            <div class="toast__message">${escapeHtml(message)}</div>
+          </div>
+          <div class="toast__actions">
+            <button class="toast__btn" aria-label="Dismiss">✕</button>
+          </div>
+        `;
+
+          // Dismiss logic
+          const dismiss = () => {
+            if (toast.classList.contains("toast--exiting")) return;
+            toast.classList.add("toast--exiting");
+            toast.addEventListener("animationend", () => toast.remove(), {
+              once: true,
+            });
+          };
+
+          // Auto-dismiss with pause on hover
+          let remaining = duration;
+          let start = Date.now();
+          let timer = setTimeout(dismiss, remaining);
+
+          function pauseTimer() {
+            clearTimeout(timer);
+            remaining -= Date.now() - start;
+          }
+          function resumeTimer() {
+            start = Date.now();
+            timer = setTimeout(dismiss, remaining);
+          }
+
+          toast.addEventListener("mouseenter", pauseTimer);
+          toast.addEventListener("mouseleave", resumeTimer);
+
+          // Manual dismiss via button or click
+          toast.querySelector(".toast__btn").addEventListener("click", dismiss);
+          toast.addEventListener("click", (e) => {
+            // clicking the toast content won't dismiss; only the X button dismisses
+            if (e.target === toast) dismiss();
+          });
+
+          container.appendChild(toast);
+          // ensure reflow so entrance animation runs reliably
+          void toast.offsetWidth;
+
+          return toast;
+        }
+
+        // Small helper to avoid HTML injection
+        function escapeHtml(s) {
+          return (s || "")
+            .toString()
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+        }
+
+        // Demo buttons
+        document
+          .getElementById("show-success")
+          .addEventListener("click", () => {
+            createToast({
+              title: "Saved",
+              message: "Your changes have been saved successfully.",
+              type: "success",
+              duration: 4200,
+            });
+          });
+        document.getElementById("show-error").addEventListener("click", () => {
+          createToast({
+            title: "Error",
+            message: "Unable to save changes. Please try again.",
+            type: "error",
+            duration: 6000,
+          });
+        });
+        document.getElementById("show-action").addEventListener("click", () => {
+          const t = createToast({
+            title: "Message sent",
+            message: "Your message was sent — Undo?",
+            type: "success",
+            duration: 8000,
+          });
+          // add an inline action button
+          const actions = t.querySelector(".toast__actions");
+          const actionBtn = document.createElement("button");
+          actionBtn.className = "toast__btn";
+          actionBtn.textContent = "Undo";
+          actionBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            alert("Undo action triggered (demo)");
+            t.querySelector(".toast__btn").click(); // dismiss after action
+          });
+          actions.insertBefore(actionBtn, actions.firstChild);
+        });
+      })();
+    </script>
+  </body>
+</html>
