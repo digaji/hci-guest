@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spinners / Loaders — Feedback & Status</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>Spinners / Loaders</h1>
+        <p class="lead">
+          Indication of work in progress. Show activity, not progress. Provide
+          an accessible text fallback via a status region.
+        </p>
+      </header>
+
+      <section class="grid">
+        <figure class="card">
+          <div class="spinner spinner--ring" aria-hidden="true"></div>
+          <figcaption>Ring spinner — common circular loader</figcaption>
+        </figure>
+
+        <figure class="card">
+          <div class="spinner spinner--dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <figcaption>Dots — good for inline or text flows</figcaption>
+        </figure>
+
+        <figure class="card">
+          <div class="spinner spinner--bar" aria-hidden="true"></div>
+          <figcaption>Loading bar — subtle progress-like motion</figcaption>
+        </figure>
+
+        <figure class="card">
+          <div class="spinner spinner--pulse" aria-hidden="true"></div>
+          <figcaption>Pulse — gentle attention for async tasks</figcaption>
+        </figure>
+      </section>
+
+      <section class="notes">
+        <h2>Accessibility & usage</h2>
+        <p>
+          Hide purely decorative spinners from assistive tech with
+          aria-hidden="true" and provide a status region for screen readers.
+        </p>
+
+        <div
+          role="status"
+          aria-live="polite"
+          class="sr-only"
+          id="loading-status">
+          Loading…
+        </div>
+
+        <p>
+          Respect prefers-reduced-motion: animations should be turned off when
+          possible.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
