@@ -1,0 +1,79 @@
+:root {
+  --color-text: #222;
+  --color-muted: #6b7280;
+  --color-accent: #0ea5a4;
+  --gap: 0.5rem;
+  --font-size: 0.95rem;
+  --separator-color: #cbd5e1;
+}
+
+.breadcrumbs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+  font-size: var(--font-size);
+  color: var(--color-text);
+}
+
+.breadcrumbs ol {
+  /* semantic ordering preserved; visually horizontal */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Separator between items (using CSS content for simplicity) */
+.breadcrumbs li + li::before {
+  content: "›";
+  margin: 0 0.5rem;
+  color: var(--separator-color);
+  font-size: 0.95em;
+}
+
+/* Links */
+.breadcrumbs a {
+  color: var(--color-muted);
+  text-decoration: none;
+  padding: 0.25rem 0.25rem;
+  border-radius: 4px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus {
+  color: var(--color-accent);
+  outline: none;
+  background: rgba(14, 165, 164, 0.06);
+}
+
+/* Current page styling */
+.breadcrumbs [aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 0.25rem 0.25rem;
+}
+
+/* Keyboard focus visible */
+.breadcrumbs a:focus-visible {
+  box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.15);
+}
+
+/* Make the breadcrumb compact on small screens */
+@media (max-width: 480px) {
+  .breadcrumbs {
+    font-size: 0.9rem;
+  }
+  /* Allow wrapping and keep separators readable */
+  .breadcrumbs li + li::before {
+    margin: 0 0.4rem;
+  }
+}
