@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Responsive Breakpoints — Layout & Structure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="logo">Responsive Layout</h1>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Patterns</a></li>
+            <li><a href="#">Examples</a></li>
+            <li><a href="#">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page">
+      <section class="hero">
+        <h2>Responsive breakpoints ensure layout adaptability</h2>
+        <p>
+          Resize the window to see the layout adapt at key breakpoints: mobile,
+          tablet, and desktop.
+        </p>
+      </section>
+
+      <div class="layout">
+        <main class="content">
+          <div class="card">Content block 1</div>
+          <div class="card">Content block 2</div>
+          <div class="card">Content block 3</div>
+          <div class="card">Content block 4</div>
+          <div class="card">Content block 5</div>
+          <div class="card">Content block 6</div>
+        </main>
+
+        <aside class="aside" aria-label="Sidebar">
+          <h3>Sidebar</h3>
+          <p>
+            On narrow screens the sidebar drops below main content; on wider
+            screens it sits to the right.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© Example — Layout & Structure</p>
+      </div>
+    </footer>
+
+    <!-- Visual indicator to show current breakpoint (controlled purely by CSS) -->
+    <div class="breakpoint-indicator" aria-hidden="true"></div>
+  </body>
+</html>

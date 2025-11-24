@@ -1,0 +1,183 @@
+/* Variables */
+:root {
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --container-max: 1100px;
+  --gap: 1rem;
+}
+
+/* Base reset & layout */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
+    Arial;
+  margin: 0;
+  background: var(--bg);
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+/* Container to center content */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e6edf3;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.75rem;
+}
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.5rem 0.25rem;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(99, 102, 241, 0.04)
+  );
+  padding: 1.25rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Layout wrapper holds main content + sidebar */
+.layout {
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+}
+
+/* Main content grid: adapts with breakpoints */
+.content {
+  flex: 1 1 0;
+  display: grid;
+  gap: var(--gap);
+  /* default/mobile: 1 column */
+  grid-template-columns: 1fr;
+}
+/* Card style */
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e6edf3;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+/* Sidebar */
+.aside {
+  width: 280px;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e6edf3;
+}
+
+/* Footer */
+.site-footer {
+  padding: 1rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Breakpoint indicator badge */
+.breakpoint-indicator {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--accent);
+  color: white;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+}
+/* Default label = Mobile */
+.breakpoint-indicator::after {
+  content: "mobile";
+}
+
+/* Tablet breakpoint: 600px and up */
+@media (min-width: 600px) {
+  /* make content two columns */
+  .content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .breakpoint-indicator::after {
+    content: "tablet";
+  }
+}
+
+/* Desktop breakpoint: 900px and up */
+@media (min-width: 900px) {
+  /* content three columns and sidebar on the right */
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .layout {
+    /* keep sidebar to the right by default; flex direction row */
+    flex-direction: row;
+  }
+  .breakpoint-indicator::after {
+    content: "desktop";
+  }
+}
+
+/* Small screens: stack sidebar below content */
+@media (max-width: 599px) {
+  .layout {
+    flex-direction: column;
+  }
+  .aside {
+    width: 100%;
+    order: 2; /* put after content */
+  }
+  .content {
+    order: 1;
+  }
+  .main-nav ul {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* Accessibility & small polish */
+a:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 3px;
+}
