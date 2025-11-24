@@ -1,0 +1,160 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --accent: #0b74de;
+  --radius: 10px;
+  --transition: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  max-width: 880px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+.lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.example h2 {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: #0b2a44;
+}
+
+/* Buttons */
+.btn {
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+  will-change: transform;
+}
+.btn:focus {
+  outline: 2px solid rgba(11, 116, 222, 0.18);
+  outline-offset: 3px;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(11, 116, 222, 0.12);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(11, 116, 222, 0.12);
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover,
+.card:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(16, 24, 40, 0.12);
+}
+
+/* Tooltip wrapper */
+.tooltip {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: 8px;
+}
+
+/* Tooltip text - hidden by default */
+.tooltip-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  bottom: calc(100% + 8px);
+  background: rgba(17, 24, 39, 0.95);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.3);
+  z-index: 10;
+}
+
+/* small caret */
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: rgba(17, 24, 39, 0.95);
+}
+
+/* show on hover or focus within wrapper */
+.tooltip:hover .tooltip-text,
+.tooltip:focus-within .tooltip-text {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Icon styling */
+.icon {
+  display: block;
+  border-radius: 6px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0.001s;
+  }
+  .tooltip-text {
+    transition: none;
+  }
+  .btn,
+  .card {
+    transition: none;
+    transform: none;
+  }
+}
