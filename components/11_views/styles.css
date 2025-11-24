@@ -1,0 +1,175 @@
+/* ...existing code... */
+
+:root {
+  --bg: #f7f9fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --radius: 8px;
+  --gap: 12px;
+}
+
+/* Demo container */
+.demo {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  max-width: 900px;
+  margin: 28px auto;
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.controls .btn {
+  background: #fff;
+  border: 1px solid #e6e9ee;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #111827;
+  font-size: 13px;
+}
+.controls .btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* A small note about density */
+.controls .note {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Items viewport — fixed height to compare visible items (data density) */
+.items-viewport {
+  height: 360px;
+  overflow: auto;
+  padding: 6px;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.8)
+  );
+  border: 1px solid #eef2f6;
+}
+
+/* Items wrapper can be .grid or .list */
+.items {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* GRID mode: multiple columns, compact cards */
+.items.grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* LIST mode: single column, more vertical space */
+.items.list {
+  grid-template-columns: 1fr;
+}
+
+/* Item card common */
+.item {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid #eef2f6;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 64px;
+  transition: all 160ms ease;
+  padding: 10px;
+}
+
+/* Thumbnail */
+.item .thumb {
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+/* Content */
+.item .content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.item .title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #0f172a;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item .meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.item .desc {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.25;
+}
+
+/* Density differences */
+/* Grid: compact — smaller fonts, truncated desc, tighter padding */
+.items.grid .item {
+  padding: 8px;
+  min-height: 68px;
+}
+.items.grid .title {
+  font-size: 13px;
+}
+.items.grid .meta {
+  font-size: 11px;
+}
+.items.grid .desc {
+  display: block;
+  max-height: 1.2em; /* roughly one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* List: comfortable — larger padding, full description */
+.items.list .item {
+  padding: 14px;
+  min-height: 88px;
+}
+.items.list .title {
+  font-size: 15px;
+}
+.items.list .meta {
+  font-size: 12px;
+}
+.items.list .desc {
+  max-height: 4em;
+  white-space: normal;
+}
+
+/* Small responsiveness tweak */
+@media (max-width: 520px) {
+  .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

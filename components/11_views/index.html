@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Grid vs List — Data Density Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo" role="region" aria-label="Grid versus list density demo">
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 10px;
+        ">
+        <h2 style="margin: 0; font-size: 16px">Grid vs List — Data Density</h2>
+        <p style="margin: 0; color: #6b7280; font-size: 13px">
+          Toggle views to compare how many items fit.
+        </p>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="View controls">
+        <button class="btn" id="gridBtn" aria-pressed="true">Grid view</button>
+        <button class="btn" id="listBtn" aria-pressed="false">List view</button>
+        <span class="note"
+          >Viewport fixed to show visible items for comparison</span
+        >
+      </div>
+
+      <div class="items-viewport" aria-live="polite">
+        <div class="items grid" id="items">
+          <!-- repeated demo items -->
+          <div class="item">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="content">
+              <div class="title">Project Apollo</div>
+              <div class="meta">Design • Due: Jan 12</div>
+              <div class="desc">
+                Short summary describing scope and next steps for the project.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">User Research</div>
+              <div class="meta">Research • 6 members</div>
+              <div class="desc">
+                Key insights gathered from recent usability tests and
+                interviews.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Marketing Plan</div>
+              <div class="meta">Marketing • Q2</div>
+              <div class="desc">
+                Roadmap for upcoming campaigns and channels to prioritize.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Design Tokens</div>
+              <div class="meta">Frontend • Theme</div>
+              <div class="desc">
+                A small set of atomic variables used across components and docs.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Onboarding Flow</div>
+              <div class="meta">Product • Improving conversion</div>
+              <div class="desc">
+                Steps and experiments to simplify first-run experience.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Accessibility Audit</div>
+              <div class="meta">QA • WCAG</div>
+              <div class="desc">
+                Report and fixes for contrast, semantics, and keyboard
+                navigation.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Analytics Dashboard</div>
+              <div class="meta">Data • Metrics</div>
+              <div class="desc">
+                KPIs, funnels, and alerts for the core product experience.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Translation</div>
+              <div class="meta">i18n • 8 locales</div>
+              <div class="desc">
+                Plan for shipping translated content and regional formats.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Legal Review</div>
+              <div class="meta">Compliance • Contracts</div>
+              <div class="desc">
+                Checklist and next steps before public launch.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Customer Support</div>
+              <div class="meta">Ops • SLA</div>
+              <div class="desc">
+                Improvements to triage and response times for customers.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Infrastructure</div>
+              <div class="meta">SRE • Stability</div>
+              <div class="desc">
+                Planned upgrades to reduce latency and improve uptime.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="thumb"></div>
+            <div class="content">
+              <div class="title">Roadmap</div>
+              <div class="meta">Strategy • 2025 goals</div>
+              <div class="desc">
+                High-level milestones and quarterly objectives for the product.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Minimal JS to toggle views
+      (function () {
+        const items = document.getElementById("items");
+        const gridBtn = document.getElementById("gridBtn");
+        const listBtn = document.getElementById("listBtn");
+
+        function setMode(mode) {
+          if (mode === "grid") {
+            items.classList.add("grid");
+            items.classList.remove("list");
+            gridBtn.setAttribute("aria-pressed", "true");
+            listBtn.setAttribute("aria-pressed", "false");
+          } else {
+            items.classList.add("list");
+            items.classList.remove("grid");
+            gridBtn.setAttribute("aria-pressed", "false");
+            listBtn.setAttribute("aria-pressed", "true");
+          }
+          // move focus back to viewport for screen reader awareness
+          items.parentElement.focus && items.parentElement.focus();
+        }
+
+        gridBtn.addEventListener("click", () => setMode("grid"));
+        listBtn.addEventListener("click", () => setMode("list"));
+      })();
+    </script>
+  </body>
+</html>
