@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Accordions — Content Density Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hdr">
+        <h1>Accordions & Collapsible Sections</h1>
+        <p>
+          Use collapsible sections to control content density and surface
+          details progressively. Below are two variants showing standard and
+          dense spacing for data presentation.
+        </p>
+      </header>
+
+      <section>
+        <h2 style="font-size: 15px; margin: 0 0 8px 0">Default spacing</h2>
+        <div class="accordion">
+          <details>
+            <summary>
+              Recent orders
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="details-content">
+              <div class="content-inner">
+                <p>
+                  Showing the most recent orders. Collapse to reduce vertical
+                  footprint when the data is less important.
+                </p>
+                <table class="content-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#1245</td>
+                      <td>2025-03-11</td>
+                      <td>Shipped</td>
+                    </tr>
+                    <tr>
+                      <td>#1244</td>
+                      <td>2025-03-09</td>
+                      <td>Processing</td>
+                    </tr>
+                    <tr>
+                      <td>#1243</td>
+                      <td>2025-03-08</td>
+                      <td>Delivered</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              User feedback highlights
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="details-content">
+              <div class="content-inner">
+                <p>
+                  Collapsible comments and short quotes can be stored here to
+                  reduce clutter on the page while keeping them discoverable.
+                </p>
+                <p>
+                  <strong>Note:</strong> prioritize short summaries and allow
+                  expansion for full context.
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              System alerts
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="details-content">
+              <div class="content-inner">
+                <p>
+                  Critical alerts appear expanded by default in some designs;
+                  here they're collapsed for demonstration.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section style="margin-top: 28px">
+        <h2 style="font-size: 15px; margin: 0 0 8px 0">
+          Dense (compact) spacing
+        </h2>
+        <div class="accordion dense">
+          <details>
+            <summary>
+              Compact recent orders
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="details-content">
+              <div class="content-inner">
+                <p>
+                  Dense layout reduces padding and font sizes so more rows fit
+                  within the same viewport area.
+                </p>
+                <table class="content-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#1245</td>
+                      <td>2025-03-11</td>
+                      <td>Shipped</td>
+                    </tr>
+                    <tr>
+                      <td>#1244</td>
+                      <td>2025-03-09</td>
+                      <td>Processing</td>
+                    </tr>
+                    <tr>
+                      <td>#1243</td>
+                      <td>2025-03-08</td>
+                      <td>Delivered</td>
+                    </tr>
+                    <tr>
+                      <td>#1242</td>
+                      <td>2025-03-05</td>
+                      <td>Returned</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Compact notes
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="details-content">
+              <div class="content-inner">
+                <p>
+                  Use dense spacing where screen space is limited or users need
+                  to scan many rows quickly.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <p class="meta">
+          Guidance: Use standard spacing for readability and dense spacing for
+          high-density data tables or power-user views.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
