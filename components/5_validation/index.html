@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inline Validation — Live while typing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="demo">
+      <h1>Inline validation: show errors while typing</h1>
+
+      <form id="signup" novalidate>
+        <p class="hint">
+          Errors appear as you type — fields are validated after your first
+          interaction.
+        </p>
+
+        <label for="name"
+          >Full name
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            aria-describedby="name-error" />
+        </label>
+        <span
+          id="name-error"
+          class="error"
+          role="alert"
+          aria-live="polite"></span>
+
+        <label for="email"
+          >Email
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            aria-describedby="email-error" />
+        </label>
+        <span
+          id="email-error"
+          class="error"
+          role="alert"
+          aria-live="polite"></span>
+
+        <label for="password"
+          >Password
+          <input
+            id="password"
+            name="password"
+            type="password"
+            minlength="8"
+            required
+            aria-describedby="password-error" />
+        </label>
+        <span
+          id="password-error"
+          class="error"
+          role="alert"
+          aria-live="polite"></span>
+
+        <label for="confirm"
+          >Confirm password
+          <input
+            id="confirm"
+            name="confirm"
+            type="password"
+            required
+            aria-describedby="confirm-error" />
+        </label>
+        <span
+          id="confirm-error"
+          class="error"
+          role="alert"
+          aria-live="polite"></span>
+
+        <button type="submit">Create account</button>
+        <div id="form-status" class="visually-hidden" aria-live="polite"></div>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        const form = document.getElementById("signup");
+        const fields = [
+          {
+            name: "name",
+            validate: (value) =>
+              value.trim() ? "" : "Please enter your full name.",
+          },
+          {
+            name: "email",
+            validate: (value) => {
+              if (!value.trim()) return "Please enter your email.";
+              // basic email check
+              return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+                ? ""
+                : "Please enter a valid email address.";
+            },
+          },
+          {
+            name: "password",
+            validate: (value) => {
+              if (!value) return "Please enter a password.";
+              return value.length >= 8
+                ? ""
+                : "Password must be at least 8 characters.";
+            },
+          },
+          {
+            name: "confirm",
+            validate: (value) => {
+              const pw = document.getElementById("password").value;
+              if (!value) return "Please confirm your password.";
+              return value === pw ? "" : "Passwords do not match.";
+            },
+          },
+        ];
+
+        const touched = {}; // track per-field interaction
+
+        fields.forEach((f) => (touched[f.name] = false));
+
+        function showMessage(name, message) {
+          const input = document.getElementById(name);
+          const err = document.getElementById(name + "-error");
+          if (message) {
+            err.textContent = message;
+            input.classList.add("invalid");
+            input.classList.remove("valid");
+            input.setAttribute("aria-invalid", "true");
+          } else {
+            err.textContent = "";
+            input.classList.remove("invalid");
+            input.classList.add("valid");
+            input.setAttribute("aria-invalid", "false");
+          }
+        }
+
+        function validateField(f) {
+          const input = document.getElementById(f.name);
+          const val = input.value;
+          const msg = f.validate(val);
+          return msg;
+        }
+
+        // validate on input after first user interaction with that field
+        fields.forEach((f) => {
+          const input = document.getElementById(f.name);
+          input.addEventListener("input", () => {
+            if (!touched[f.name]) touched[f.name] = true;
+            const msg = validateField(f);
+            // show messages while typing (once touched)
+            if (touched[f.name]) showMessage(f.name, msg);
+          });
+          // also validate on blur (if they leave field)
+          input.addEventListener("blur", () => {
+            touched[f.name] = true;
+            showMessage(f.name, validateField(f));
+          });
+        });
+
+        // On submit, prevent default and ensure all touched so messages appear; focus first invalid.
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          let firstInvalid = null;
+          fields.forEach((f) => {
+            touched[f.name] = true;
+            const msg = validateField(f);
+            showMessage(f.name, msg);
+            if (!firstInvalid && msg)
+              firstInvalid = document.getElementById(f.name);
+          });
+          const status = document.getElementById("form-status");
+          if (firstInvalid) {
+            firstInvalid.focus();
+            status.textContent = "Please fix errors above.";
+            status.className = "";
+          } else {
+            status.textContent = "Form looks good! (demo prevents real submit)";
+            status.className = "success";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
