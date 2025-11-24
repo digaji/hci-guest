@@ -1,0 +1,209 @@
+/* Basic page layout */
+:root {
+  --bg: #f7f9fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0ea5a4;
+  --border: #e6eef2;
+  --radius: 8px;
+  --gap: 12px;
+  --ctrl-h: 40px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
+    Arial;
+  background: var(--bg);
+  color: #0f172a;
+  line-height: 1.4;
+  padding: 32px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(12, 18, 26, 0.06);
+  border: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.demo-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Form controls */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+input[type="text"],
+input[type="email"] {
+  display: block;
+  width: 100%;
+  height: var(--ctrl-h);
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+  gap: 8px;
+}
+fieldset > legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 12px;
+}
+button {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+/* Disclosure toggle (checkbox + label) */
+.disclosure-toggle {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Custom label that looks like a row with a small checkbox UI */
+.disclosure-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 8px 6px;
+  border-radius: 8px;
+  color: #0f172a;
+  font-weight: 600;
+}
+.disclosure-label:hover {
+  background: rgba(13, 110, 110, 0.03);
+}
+
+/* simple checkbox UI square (updated: show chevron down/up via ::after) */
+.checkbox-ui {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  position: relative;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* decorative chevron glyph */
+.checkbox-ui::after {
+  content: "▾"; /* chevron down when content is hidden */
+  display: block;
+  transition: transform 200ms ease, opacity 160ms ease;
+  transform-origin: 50% 50%;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* when the toggle is checked, show chevron-up */
+.disclosure-toggle:checked + .disclosure-label .checkbox-ui::after {
+  content: "▴";
+  transform: translateY(-1px);
+}
+
+/* disclosure content: hidden by default, revealed when toggle is checked.
+   We use max-height + opacity to animate. */
+.disclosure-content {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease;
+  will-change: max-height, opacity;
+  margin: 0;
+  padding: 0 12px;
+  border-left: 2px solid transparent;
+}
+
+/* place content after label and show when corresponding checkbox is checked */
+.disclosure-toggle:checked + .disclosure-label + .disclosure-content {
+  max-height: 480px; /* large enough for the content */
+  opacity: 1;
+  border-left-color: var(--border);
+  padding: 12px;
+}
+
+/* spacing within disclosed content */
+.disclosure-content fieldset {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-content {
+    transition: none;
+  }
+  .checkbox-ui::after {
+    transition: none;
+  }
+}
+
+/* tiny responsive tweaks */
+@media (max-width: 520px) {
+  .container {
+    padding: 18px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}

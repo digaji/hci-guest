@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Progressive Disclosure — Input & Forms</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Progressive Disclosure — Show fields only when needed</h1>
+        <p class="muted">
+          Start with a small form. Reveal extra fields only when the user
+          indicates they need them.
+        </p>
+      </header>
+
+      <form class="demo-form" aria-describedby="form-desc">
+        <p id="form-desc" class="muted">
+          Only reveal extra fields when necessary to reduce cognitive load and
+          make the form feel simpler.
+        </p>
+
+        <fieldset>
+          <legend>Contact</legend>
+
+          <label for="name">Full name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name" />
+        </fieldset>
+
+        <!-- Shipping address disclosure -->
+        <input class="disclosure-toggle" id="ship-toggle" type="checkbox" />
+        <label class="disclosure-label" for="ship-toggle">
+          <span class="checkbox-ui" aria-hidden="true"></span>
+          Ship to a different address
+        </label>
+        <div class="disclosure-content" id="ship-fields" aria-hidden="true">
+          <fieldset>
+            <legend>Shipping address</legend>
+
+            <label for="street">Street</label>
+            <input
+              id="street"
+              name="street"
+              type="text"
+              autocomplete="street-address" />
+
+            <label for="city">City</label>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              autocomplete="address-level2" />
+
+            <label for="zip">ZIP / Postal code</label>
+            <input id="zip" name="zip" type="text" autocomplete="postal-code" />
+          </fieldset>
+        </div>
+
+        <!-- Business / company disclosure -->
+        <input class="disclosure-toggle" id="company-toggle" type="checkbox" />
+        <label class="disclosure-label" for="company-toggle">
+          <span class="checkbox-ui" aria-hidden="true"></span>
+          I'm registering on behalf of a company
+        </label>
+        <div class="disclosure-content" id="company-fields" aria-hidden="true">
+          <fieldset>
+            <legend>Company</legend>
+
+            <label for="company">Company name</label>
+            <input id="company" name="company" type="text" />
+
+            <label for="vat">VAT / Tax ID</label>
+            <input id="vat" name="vat" type="text" />
+          </fieldset>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
