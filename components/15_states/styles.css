@@ -1,0 +1,126 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #2563eb; /* primary blue */
+  --accent-600: #1e40af;
+  --secondary: #10b981; /* green */
+  --radius: 10px;
+  --transition-fast: 160ms;
+  --transition-smooth: 220ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 28px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+}
+
+/* Header */
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+}
+.lead {
+  margin: 0 0 18px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Demo layout */
+.demo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0 6px;
+  flex-wrap: wrap;
+}
+
+/* Base button */
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: transform var(--transition-fast) ease,
+    box-shadow var(--transition-smooth) ease,
+    background-color var(--transition-fast) ease,
+    opacity var(--transition-fast) ease;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.06);
+  background: #e6eefc;
+  color: var(--accent-600);
+}
+
+/* Primary and secondary variants */
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-600) 100%);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.18);
+}
+.btn-secondary {
+  background: linear-gradient(180deg, var(--secondary) 0%, #0ea66f 100%);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.12);
+}
+
+/* Hover: lift and stronger shadow — indicates clickable */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.12);
+}
+
+/* Focus: clear accessible ring for keyboard users (use focus-visible to avoid mouse focus ring) */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 10px 30px rgba(10, 50, 229, 0.08),
+    0 0 0 6px rgba(19, 87, 236, 0.12);
+}
+
+/* Active (pressed): short scale down, reduce shadow — feels tactile */
+.btn:active {
+  transform: translateY(-1px) scale(0.985);
+  box-shadow: 0 6px 14px rgba(2, 6, 23, 0.06);
+  transition-duration: var(--transition-fast);
+}
+
+/* Disabled: muted, no pointer, no hover effect */
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none; /* ensures hover/active don't trigger */
+  box-shadow: none;
+  transform: none;
+}
+
+/* Footer notes */
+.notes {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
