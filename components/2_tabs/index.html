@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product — Tabs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="product">
+      <h1 class="product-title">Acme Smart Speaker</h1>
+
+      <div class="tabs">
+        <!-- hidden radios control which tab is visible -->
+        <input type="radio" name="product-tab" id="tab-desc" checked />
+        <input type="radio" name="product-tab" id="tab-specs" />
+
+        <!-- tab labels -->
+        <div class="tab-labels" role="tablist" aria-label="Product tabs">
+          <label
+            class="tab-label"
+            for="tab-desc"
+            role="tab"
+            aria-controls="content-desc"
+            >Description</label
+          >
+          <label
+            class="tab-label"
+            for="tab-specs"
+            role="tab"
+            aria-controls="content-specs"
+            >Specifications</label
+          >
+        </div>
+
+        <!-- tab panels -->
+        <div class="tab-panels">
+          <section
+            id="content-desc"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-desc">
+            <p>
+              The Acme Smart Speaker delivers rich, room-filling sound with
+              voice assistant support and multi-room sync. Lightweight, compact
+              and designed for everyday use — ideal for music, podcasts and
+              smart home control.
+            </p>
+            <ul>
+              <li>Wi‑Fi & Bluetooth</li>
+              <li>Built-in voice assistant</li>
+              <li>Up to 10 hours playback</li>
+            </ul>
+          </section>
+
+          <section
+            id="content-specs"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-specs">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>Driver</th>
+                  <td>2.5" full-range</td>
+                </tr>
+                <tr>
+                  <th>Power</th>
+                  <td>20W RMS</td>
+                </tr>
+                <tr>
+                  <th>Connectivity</th>
+                  <td>Wi‑Fi 802.11ac, Bluetooth 5.0</td>
+                </tr>
+                <tr>
+                  <th>Battery</th>
+                  <td>10 hours (typical)</td>
+                </tr>
+                <tr>
+                  <th>Dimensions</th>
+                  <td>120 × 120 × 150 mm</td>
+                </tr>
+                <tr>
+                  <th>Weight</th>
+                  <td>650 g</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
